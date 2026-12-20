@@ -18,8 +18,8 @@
 - Spoken English: basic and advanced
 
 ## Pages
-- [Home](https://YOUR-DOMAIN.vercel.app/)
-- [Courses](https://YOUR-DOMAIN.vercel.app/courses.html)
-- [Admissions and enquiry](https://YOUR-DOMAIN.vercel.app/admissions.html)
-- [Contact and map](https://YOUR-DOMAIN.vercel.app/contact.html)
-- [Telugu version](https://YOUR-DOMAIN.vercel.app/te/)
+- [Home](https://layola-coaching-centre.pages.dev/)
+- [Courses](https://layola-coaching-centre.pages.dev/courses)
+- [Admissions and enquiry](https://layola-coaching-centre.pages.dev/admissions)
+- [Contact and map](https://layola-coaching-centre.pages.dev/contact)
+- [Telugu version](https://layola-coaching-centre.pages.dev/te/)

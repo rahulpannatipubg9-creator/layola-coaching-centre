@@ -2,13 +2,19 @@
 
 The website now has the on-page SEO/GEO foundation. Ranking #1 for "near me" searches mostly depends on the steps below, which cannot be done from the code.
 
-## 1. After deploying to Vercel (do this first)
-1. Replace the placeholder domain with your real one:
-   `tools/set-domain.sh https://your-site.vercel.app`
-   then redeploy. Until then canonicals, sitemap and social previews point to `YOUR-DOMAIN.vercel.app`.
-2. A custom domain (e.g. layolacoaching.in, about ₹700/year) ranks and is trusted better than `*.vercel.app`. Add it in Vercel, then run the script again with that domain.
-3. Google Search Console: add the site, submit `/sitemap.xml`, use "URL inspection" on the home page and "Request indexing".
-4. Bing Webmaster Tools: import from Search Console. ChatGPT search uses Bing's index, so this matters for ChatGPT.
+## 1. Cloudflare Pages
+
+The live website is https://layola-coaching-centre.pages.dev/ and uses direct uploads. GitHub pushes do not deploy automatically.
+
+Run from the project root to publish updates.
+
+```sh
+output=$(mktemp -d) && python3 tools/build-pages.py "$output/public" &&
+npx wrangler@4 pages deploy "$output/public" --project-name layola-coaching-centre --branch main
+```
+
+1. Verify the site in Google Search Console and submit https://layola-coaching-centre.pages.dev/sitemap.xml.
+2. Import the verified site into Bing Webmaster Tools.
 
 ## 2. Google Business Profile (the #1 factor for "near me")
 - Create or claim "Layola Coaching Centre" at business.google.com. Verify it by postcard or phone.
