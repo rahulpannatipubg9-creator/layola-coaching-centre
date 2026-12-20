@@ -6,10 +6,12 @@ The website now has the on-page SEO/GEO foundation. Ranking #1 for "near me" sea
 
 The live website is https://layola-coaching-centre.pages.dev/ and uses direct uploads. GitHub pushes do not deploy automatically.
 
-Run from the project root to publish updates.
+To change shared layouts and copy, edit `tools/render.py` and `tools/copy.json`. The renderer replaces the page bodies, preserving SEO metadata from the existing page heads. Run from the project root to rebuild, validate and publish.
 
 ```sh
-output=$(mktemp -d) && python3 tools/build-pages.py "$output/public" &&
+output=$(mktemp -d) && python3 tools/render.py &&
+python3 tools/build-pages.py "$output/public" &&
+python3 tools/check-pages.py "$output/public" &&
 npx wrangler@4 pages deploy "$output/public" --project-name layola-coaching-centre --branch main
 ```
 
@@ -34,14 +36,13 @@ Once you have these profile URLs, add them as `sameAs` in the home page JSON-LD.
 - Faculty names and qualifications
 - Recent results with names, ranks and years (parent consent for names and photos)
 - Student and parent testimonials
-- Opening hours, so we can add `openingHoursSpecification` to the schema
 Add these to the site and send them to me; each one improves ranking.
 
 ## 5. Spelling
 People may search "Loyola" as well as "Layola". Consider using both naturally in the About page text ("also searched as Loyola").
 
 ## What was implemented in the code
-- Home H1 and title now target "Coaching Institute in Godavarikhani"; a "Find us" block and 7-question FAQ were added.
+- The homepage includes directions, opening hours, a course finder and nine FAQ answers in both languages.
 - Structured data: EducationalOrganization + LocalBusiness (address, geo, phone, founding year, courses), FAQPage, Course and BreadcrumbList.
 - Canonical, hreflang (en/te/x-default), Open Graph and Twitter tags, favicon set, 1200x630 social image.
 - Real Telugu pages under `/te/` (pre-rendered, with Telugu titles and descriptions) so Telugu searches can index.
