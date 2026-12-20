@@ -198,7 +198,9 @@ def finder():
             if k in DETAILS
             else GROUPS["spoken" if k == "spoken" else "school"][0] + ".html#" + k
         )
-        choices += link(url, art(k) + f"<span>{label(k)}</span>", "choice")
+        choices += link(
+            url, art(k) + f"<span>{label(k)}</span>", "choice", f'data-subject="{k}"'
+        )
     return f"""<section id="courses" class="finder"><div class="wrap">
 <div class="row"><h2>{tr("Find your course", "మీ కోర్సును ఎంచుకోండి")}</h2>
 {link("courses.html", tr("All 13 courses", "మొత్తం 13 కోర్సులు") + icon("arrow"))}</div>
@@ -234,12 +236,12 @@ def home():
         "Classroom coaching for NEET, IIT-JEE, EAPCET, school and college studies, and Spoken English.",
         "NEET, IIT-JEE, EAPCET, పాఠశాల, కళాశాల చదువులు, స్పోకెన్ ఇంగ్లీష్ కోసం తరగతి గది శిక్షణ.",
     )
-    return f'''<section class="hero wrap">
+    return f'''<section class="welcome"><div class="hero wrap">
 <div><h1>{title}</h1><p>{desc}</p>
 <div class="actions">{link("#courses", tr("Explore courses", "కోర్సులు చూడండి") + icon("down"), "btn")}{whatsapp()}</div>
 <div class="location">{link(MAP, icon("pin") + tr("Markandeya Colony", "మార్కండేయ కాలనీ"), "place")}
 <span>{icon("time")}{tr("Daily, 9 AM – 9 PM", "రోజూ ఉదయం 9 – రాత్రి 9")}</span></div></div>
-<img class="study" src="{root}img/study.webp" alt="" width="1200" height="900" fetchpriority="high"></section>
+<img class="study" src="{root}img/study.webp" alt="" width="1200" height="900" fetchpriority="high"></div></section>
 {finder()}
 <section class="section"><div class="wrap split why">
 <div><h2>{t["fac_h"]}</h2>{feature_list()}</div>
@@ -324,17 +326,23 @@ def course_list(group, all_groups):
         if target_key in DETAILS or all_groups:
             name = link(href, name + icon("open"), "course-name")
         h = "h3" if all_groups else "h2"
-        rows.append(f'''<article class="course" id="{k}"><{h}>{name}</{h}>
+        rows.append(f'''<article class="course" id="{k}" data-subject="{target_key}"><{h}>{name}</{h}>
 <p>{t["c_" + k]}</p>{whatsapp(k, True, "link fees")}</article>''')
     return f'<div class="grouping" id="group-{group}">{title}{"".join(rows)}</div>'
 
 
-def courses():
-    jumps = "".join(link("#group-" + k, t["g_" + k], "jump") for k in GROUPS)
-    body = f'<div class="jumps">{jumps}</div>' + "".join(
-        course_list(k, True) for k in GROUPS
-    )
-    return section(t["courses_h"], body) + band()
+def courses(group=None):
+    if group:
+        intro = (
+            f'{back}<h1>{t["g_" + group]}</h1><p class="lead">{t["gp_" + group]}</p>'
+        )
+        rows = course_list(group, False)
+    else:
+        jumps = "".join(link("#group-" + k, t["g_" + k], "jump") for k in GROUPS)
+        intro = f'<h1>{t["courses_h"]}</h1><div class="jumps">{jumps}</div>'
+        rows = "".join(course_list(k, True) for k in GROUPS)
+    return f'''<section class="catalogue"><div class="catalogue-intro" data-subject="{group or "all"}">
+<div class="wrap">{intro}</div></div><div class="wrap">{rows}</div></section>'''
 
 
 def detail(k):
@@ -347,16 +355,14 @@ def detail(k):
             link("admissions.html#" + c, label(c) + icon("arrow"), "btn outline")
             for c in choices
         )
-        follow_up = (
-            f'<h3 id="choose-batch">{t["form_h"]}</h3><div class="actions">{forms}</div>'
-        )
+        follow_up = f'<h3 id="choose-batch">{t["form_h"]}</h3><div class="actions">{forms}</div>'
     else:
         primary = admission_link(choices[0])
         follow_up = ""
     top = f"""<div class="intro"><div>
 <h1>{t[k + "_h1"]}</h1><p class="lead">{t[k + "_p"]}</p>
 <div class="actions">{primary}{whatsapp(k)}</div></div>{art(k)}</div>"""
-    return f"""<section class="section"><div class="wrap">{back}{top}</div></section>
+    return f"""<section class="section course-intro" data-subject="{k}"><div class="wrap">{back}{top}</div></section>
 <section class="section wash"><div class="wrap split"><div><h2>{t["exam_h"]}</h2><p>{t[k + "_ex"]}</p>
 {follow_up}</div>
 <div><h2>{t["what_h"]}</h2>{feature_list()}</div></div></section>
@@ -423,7 +429,7 @@ def content():
     if page == "index":
         return home()
     if page == "courses":
-        return courses()
+        return courses() + band()
     if page == "admissions":
         return admissions()
     if page == "about":
@@ -463,17 +469,20 @@ def content():
     if detail_key:
         return detail(detail_key)
     group = next(k for k, (name, keys) in GROUPS.items() if page == name)
-    return f"""<section class="section"><div class="wrap">{back}
-<h1>{t["g_" + group]}</h1><p class="lead">{t["gp_" + group]}</p>
-{course_list(group, False)}</div></section>
-<section class="section wash"><div class="wrap split"><h2>{t["what_h"]}</h2>{feature_list()}</div></section>""" + band()
+    return (
+        courses(group)
+        + f'<section class="section wash"><div class="wrap split"><h2>{t["what_h"]}</h2>{feature_list()}</div></section>'
+        + band()
+    )
 
 
 def page_head(old):
     # Retain title, metadata, canonical URLs, hreflang, and page-specific schema.
     prefix = old.split('<meta name="theme-color"')[0]
     data = json.loads(
-        re.search(r'<script type="application/ld\+json">(.*?)</script>', old, re.DOTALL)[1]
+        re.search(
+            r'<script type="application/ld\+json">(.*?)</script>', old, re.DOTALL
+        )[1]
     )
     for item in data["@graph"]:
         if detail_key and item["@type"] == "Course":
