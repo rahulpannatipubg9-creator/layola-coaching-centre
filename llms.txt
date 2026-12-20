@@ -1,0 +1,25 @@
+# Layola Coaching Centre
+
+> Coaching institute in Godavarikhani, Telangana, India, established in 1998. Courses for engineering and medical entrance exams, school and college studies, other entrance exams and Spoken English.
+
+## Facts
+- Name: Layola Coaching Centre
+- Established: 1998
+- Address: Markandeya Colony, Beside Andhra Bank, Ramagundam, Telangana 505209, India
+- Phone / WhatsApp: +91 98497 40548
+- Opening hours: every day, 9 AM to 9 PM
+- Director: A. Sadanandam, M.Sc. (Mathematics), B.Ed.
+- Website languages: English, Telugu
+
+## Courses
+- Engineering and medical entrance: IIT-JEE Main, IIT-JEE Advanced, NEET, EAPCET / EAMCET, ECET, POLYCET
+- School and college coaching: SSC / Class 10, Intermediate, Diploma
+- Other entrance exams: TSRJC, Navodaya, Sainik School
+- Spoken English: basic and advanced
+
+## Pages
+- [Home](https://YOUR-DOMAIN.vercel.app/)
+- [Courses](https://YOUR-DOMAIN.vercel.app/courses.html)
+- [Admissions and enquiry](https://YOUR-DOMAIN.vercel.app/admissions.html)
+- [Contact and map](https://YOUR-DOMAIN.vercel.app/contact.html)
+- [Telugu version](https://YOUR-DOMAIN.vercel.app/te/)
