@@ -1,0 +1,64 @@
+{
+  "@type": [
+    "EducationalOrganization",
+    "LocalBusiness"
+  ],
+  "@id": "https://layola-coaching-centre.pages.dev/#org",
+  "name": "Layola Coaching Centre",
+  "alternateName": "లయోలా కోచింగ్ సెంటర్",
+  "url": "https://layola-coaching-centre.pages.dev/",
+  "image": "https://layola-coaching-centre.pages.dev/img/og.jpg",
+  "telephone": "+919849740548",
+  "foundingDate": "1998",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Markandeya Colony, Beside Andhra Bank, Godavarikhani",
+    "addressLocality": "Ramagundam",
+    "addressRegion": "Telangana",
+    "postalCode": "505209",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 18.7555368,
+    "longitude": 79.5057365
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "09:00",
+    "closes": "21:00"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Godavarikhani"
+    },
+    {
+      "@type": "City",
+      "name": "Ramagundam"
+    }
+  ],
+  "employee": {
+    "@type": "Person",
+    "name": "A. Sadanandam",
+    "jobTitle": "Director"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+919849740548",
+    "contactType": "admissions",
+    "availableLanguage": [
+      "English",
+      "Telugu"
+    ]
+  }
+}

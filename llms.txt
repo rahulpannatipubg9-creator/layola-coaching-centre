@@ -5,9 +5,10 @@
 ## Facts
 - Name: Layola Coaching Centre
 - Established: 1998
-- Address: Markandeya Colony, Beside Andhra Bank, Ramagundam, Telangana 505209, India
+- Address: Markandeya Colony, Beside Andhra Bank, Godavarikhani, Ramagundam, Telangana 505209, India
+- Google Maps Plus Code: QG44+67 Ramagundam
 - Phone / WhatsApp: +91 98497 40548
-- Opening hours: every day, 9 AM to 9 PM
+- Centre hours: every day, 9 AM to 9 PM India time. For individual class schedules and fees contact the centre.
 - Director: A. Sadanandam, M.Sc. (Mathematics), B.Ed.
 - Website languages: English, Telugu
 
@@ -20,6 +21,11 @@
 ## Pages
 - [Home](https://layola-coaching-centre.pages.dev/)
 - [Courses](https://layola-coaching-centre.pages.dev/courses)
+- [NEET](https://layola-coaching-centre.pages.dev/neet-coaching-godavarikhani)
+- [IIT-JEE Main and Advanced](https://layola-coaching-centre.pages.dev/iit-jee-coaching-godavarikhani)
+- [EAPCET](https://layola-coaching-centre.pages.dev/eapcet-coaching-godavarikhani)
 - [Admissions and enquiry](https://layola-coaching-centre.pages.dev/admissions)
 - [Contact and map](https://layola-coaching-centre.pages.dev/contact)
 - [Telugu version](https://layola-coaching-centre.pages.dev/te/)
+- [తెలుగులో కోర్సులు](https://layola-coaching-centre.pages.dev/te/courses)
+- [చిరునామా, పని వేళలు](https://layola-coaching-centre.pages.dev/te/contact)

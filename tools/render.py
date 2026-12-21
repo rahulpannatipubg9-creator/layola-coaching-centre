@@ -5,13 +5,27 @@ Run python3 tools/render.py from the repo root, then tools/build-pages.py.
 
 import json
 import re
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote
 
 COPY = json.loads(Path("tools/copy.json").read_text())
-PHONE = "+919849740548"
-MAP = "https://www.google.com/maps/search/?api=1&query=18.7555368,79.5057365"
+CENTRE = json.loads(Path("tools/centre.json").read_text())
+PHONE = CENTRE["telephone"]
+SITE = CENTRE["url"]
+# The named business listing and the routing destination have different purposes.
+MAP = (
+    "https://www.google.com/maps/place/Layola+Coaching+Centre/"
+    "@18.7555368,79.5057365,17z/data=!3m1!4b1!4m6!3m5!"
+    "1s0x3a32cfaf3103763d:0x43feb2c8c2bfd828!8m2!3d18.7555368!4d79.5057365!16s%2Fg%2F11g_qky0yr"
+)
+MAP_EMBED = (
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3777.9552276593686!"
+    "2d79.5057365!3d18.755536799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!"
+    "3m3!1m2!1s0x3a32cfaf3103763d%3A0x43feb2c8c2bfd828!2sLayola%20Coaching%20Centre!"
+    "5e0!3m2!1sen!2sin!4v1797833614222!5m2!1sen!2sin"
+)
+ROUTE = "https://www.google.com/maps/dir/?api=1&destination=18.7555368%2C79.5057365"
 DETAILS = {
     "neet": "neet-coaching-godavarikhani",
     "jee": "iit-jee-coaching-godavarikhani",
@@ -124,7 +138,15 @@ def call(number=False):
 
 
 def directions():
-    return link(MAP, icon("pin") + t["directions"], "btn outline")
+    return link(ROUTE, icon("pin") + t["directions"], "btn outline")
+
+
+def reviews():
+    return link(
+        MAP,
+        tr("See reviews on Google Maps", "Google మ్యాప్స్‌లో సమీక్షలు చూడండి") + icon("open"),
+        "link map-reviews",
+    )
 
 
 def brand():
@@ -170,7 +192,7 @@ def footer():
     return f"""<footer><div class="wrap foot">
 <div>{brand()}<p>{t["foot"]}</p></div>
 <div class="foot-links">{links}</div>
-<div><p>{t["addr"]}</p>{call(True)}</div>
+<div><p>{link(MAP, t["addr"], "")}</p>{call(True)}</div>
 <small>© 1998–2026 {t["rights"]}</small></div></footer>
 """
 
@@ -187,9 +209,18 @@ def band():
 {admission_link(detail_key)}</div></section>"""
 
 
-def faq(pairs):
+def questions():
+    if page == "index":
+        return [(f"q{i}", f"a{i}") for i in (6, 9, 1, 2, 3, 4, 5, 7, 8)]
+    if detail_key:
+        return [(detail_key + "_q", detail_key + "_a"), ("q6", "a6"), ("q1", "a1")]
+    return []
+
+
+def faq():
     items = "".join(
-        f"<details><summary>{t[q]}</summary><p>{t[a]}</p></details>" for q, a in pairs
+        f"<details><summary>{t[q]}</summary><p>{t[a]}</p></details>"
+        for q, a in questions()
     )
     return f'<section class="section"><div class="wrap questions"><h2>{t["faq_h"]}</h2><div class="faq">{items}</div></div></section>'
 
@@ -237,8 +268,8 @@ def home():
         "<span>1998 నుండి</span><br> గోదావరిఖనిలో కోచింగ్",
     )
     desc = tr(
-        "Classroom coaching for NEET, IIT-JEE, EAPCET, school and college studies, and Spoken English.",
-        "NEET, IIT-JEE, EAPCET, పాఠశాల, కళాశాల చదువులు, స్పోకెన్ ఇంగ్లీష్ కోసం తరగతి గది శిక్షణ.",
+        "Layola Coaching Centre offers classroom coaching for NEET, IIT-JEE, EAPCET, SSC, Intermediate and Spoken English.",
+        "లయోలా కోచింగ్ సెంటర్‌లో NEET, IIT-JEE, EAPCET, SSC, ఇంటర్మీడియట్, స్పోకెన్ ఇంగ్లీష్ తరగతులు నిర్వహిస్తాం.",
     )
     return f'''<section class="welcome"><div class="hero wrap">
 <div><h1>{title}</h1><p>{desc}</p>
@@ -255,9 +286,9 @@ def home():
 <div><h2>{t["dir_h"]}</h2>{director()}</div>
 <div><h2>{t["ach_prev"]}</h2>{archive()}{link("achievements.html", t["view_all"] + icon("arrow"))}</div>
 </div></section>
-<section id="find"><div class="wrap row visit"><div><h2>{t["find_h"]}</h2><p>{t["addr"]}<br>{t["hours_v"]}</p></div>
+<section id="find"><div class="wrap row visit"><div><h2>{t["find_h"]}</h2><p>{t["addr"]}<br>{t["hours_v"]}</p>{reviews()}</div>
 <div class="actions">{directions()}{call(True)}</div></div></section>
-{faq([(f"q{i}", f"a{i}") for i in (6, 9, 1, 2, 3, 4, 5, 7, 8)])}{band()}'''
+{faq()}{band()}'''
 
 
 def gallery_photo(n):
@@ -370,7 +401,7 @@ def detail(k):
 <section class="section wash"><div class="wrap split"><div><h2>{t["exam_h"]}</h2><p>{t[k + "_ex"]}</p>
 {follow_up}</div>
 <div><h2>{t["what_h"]}</h2>{feature_list()}</div></div></section>
-{faq([(k + "_q", k + "_a"), ("q6", "a6"), ("q1", "a1")])}"""
+{faq()}"""
 
 
 def admissions():
@@ -464,9 +495,10 @@ def content():
             section(
                 t["contact_h"],
                 f'''<div class="split contact"><div><h2>{t["visit_h"]}</h2>
-<p>{t["addr"]}</p><h2>{t["hours_h"]}</h2><p>{t["hours_v"]}</p>
+<p>{t["addr"]}</p><p>{t["plus_code"]} <bdi lang="en">QG44+67 Ramagundam</bdi></p>
+<h2>{t["hours_h"]}</h2><p>{t["hours_v"]}</p><p>{t["visit_note"]}</p>
 <h2>{t["phone_l"]}</h2>{call(True)}<div class="actions">{directions()}{whatsapp()}</div></div>
-<iframe class="map" title="{t["find_h"]}" src="https://www.google.com/maps?q=18.7555368,79.5057365&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>''',
+<div><iframe class="map" title="{t["find_h"]}" src="{MAP_EMBED}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>{reviews()}</div></div>''',
             )
             + band()
         )
@@ -480,21 +512,100 @@ def content():
     )
 
 
+def local_graph(prefix, previous):
+    """Link each translation to the same centre and its real Maps profile."""
+    canonical = re.search(r'rel="canonical" href="([^"]+)"', prefix)[1]
+    local = SITE + ("te/" if telugu else "")
+    org = {"@id": CENTRE["@id"]}
+    site = {"@id": SITE + "#website"}
+    page_type = {"about": "AboutPage", "contact": "ContactPage"}.get(page, "WebPage")
+    graph = [
+        {
+            "@type": page_type,
+            "@id": canonical + "#page",
+            "url": canonical,
+            "name": unescape(re.search(r"<title>(.*?)</title>", prefix)[1]),
+            "description": unescape(
+                re.search(r'name="description" content="([^"]+)"', prefix)[1]
+            ),
+            "inLanguage": lang,
+            "about": org,
+            "isPartOf": site,
+        }
+    ]
+    if page == "index":
+        graph.append(
+            {
+                **site,
+                "@type": "WebSite",
+                "url": SITE,
+                "name": CENTRE["name"],
+                "inLanguage": ["en", "te"],
+                "publisher": org,
+            }
+        )
+    else:
+        graph.extend(item for item in previous if item["@type"] == "BreadcrumbList")
+
+    centre = {**CENTRE, "hasMap": MAP, "sameAs": [MAP]}
+    offers = []
+    for target, keys in GROUPS.values():
+        for key in keys:
+            exam = {"jeem": "jee", "jeea": "jee", "eapcet": "eap"}.get(key, key)
+            destination = DETAILS.get(exam, target + "#" + key)
+            course = {
+                "@type": "Course",
+                "@id": SITE + "courses#" + key,
+                "name": label(key),
+                "url": local + destination,
+            }
+            if page == "index":
+                offers.append({"@type": "Offer", "itemOffered": course})
+            if page in ("courses", target, DETAILS.get(exam)):
+                graph.append(
+                    {
+                        **course,
+                        "provider": org,
+                        "description": t[detail_key + "_p"]
+                        if detail_key
+                        else t["c_" + key],
+                    }
+                )
+    if offers:
+        centre["hasOfferCatalog"] = {
+            "@type": "OfferCatalog",
+            "name": t["nav_courses"],
+            "url": local + "courses",
+            "itemListElement": offers,
+        }
+    graph.append(centre)
+    if questions():
+        graph.append(
+            {
+                "@type": "FAQPage",
+                "inLanguage": lang,
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": t[q],
+                        "acceptedAnswer": {"@type": "Answer", "text": t[a]},
+                    }
+                    for q, a in questions()
+                ],
+            }
+        )
+    return graph
+
+
 def page_head(old):
-    # Retain title, metadata, canonical URLs, hreflang, and page-specific schema.
+    # Preserve page metadata, verification, language links and breadcrumb paths.
     prefix = old.split('<meta name="theme-color"')[0]
     data = json.loads(
         re.search(
             r'<script type="application/ld\+json">(.*?)</script>', old, re.DOTALL
         )[1]
     )
-    for item in data["@graph"]:
-        if detail_key and item["@type"] == "Course":
-            item["description"] = t[detail_key + "_p"]
-        if item["@type"] == "FAQPage":
-            for q in item["mainEntity"]:
-                if q["name"] == t["q6"]:
-                    q["acceptedAnswer"]["text"] = t["a6"]
+    data["@graph"] = local_graph(prefix, data["@graph"])
     schema = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     preload = "noto-sans-telugu" if telugu else "bricolage-grotesque"
     return (

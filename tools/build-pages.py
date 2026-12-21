@@ -37,6 +37,7 @@ for d in ("assets", "img"):
             (out / d).mkdir(exist_ok=True)
             shutil.copy(f, out / f)
 shutil.copy("favicon.ico", out)
+shutil.copy("tools/404.html", out / "404.html")
 (out / "_headers").write_text(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
 )

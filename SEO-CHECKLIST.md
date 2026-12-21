@@ -1,12 +1,10 @@
-# Getting Layola to rank for "coaching institute near me / in Godavarikhani"
+# Layola local search checklist
 
-The website now has the on-page SEO/GEO foundation. Ranking #1 for "near me" searches mostly depends on the steps below, which cannot be done from the code.
+The public origin is [Layola Coaching Centre](https://layola-coaching-centre.pages.dev/). Keep its existing paths and the English and Telugu language links.
 
-## 1. Cloudflare Pages
+## Publish a content change
 
-The live website is https://layola-coaching-centre.pages.dev/ and uses direct uploads. GitHub pushes do not deploy automatically.
-
-To change shared layouts and copy, edit `tools/render.py` and `tools/copy.json`. The renderer replaces the page bodies, preserving SEO metadata from the existing page heads. Run from the project root to rebuild, validate and publish.
+Use `tools/copy.json` for text, `tools/centre.json` for the shared business record and `tools/render.py` for templates. The renderer preserves the existing page titles, description tags, language links and Google ownership tag. Keep the Google verification meta tag on the public English homepage. Update sitemap dates only for pages that actually changed. The bilingual error template lives in `tools/404.html` and stays out of the sitemap.
 
 ```sh
 output=$(mktemp -d) && python3 tools/render.py &&
@@ -15,35 +13,17 @@ python3 tools/check-pages.py "$output/public" &&
 npx wrangler@4 pages deploy "$output/public" --project-name layola-coaching-centre --branch main
 ```
 
-1. Verify the site in Google Search Console and submit https://layola-coaching-centre.pages.dev/sitemap.xml.
-2. Import the verified site into Bing Webmaster Tools.
+Cloudflare Pages uses direct uploads. A GitHub push alone does not publish the site. Check that the homepage, course pages and Telugu paths return 200, a nonexistent URL returns 404, and no intended page has a noindex response header.
 
-## 2. Google Business Profile (the #1 factor for "near me")
-- Create or claim "Layola Coaching Centre" at business.google.com. Verify it by postcard or phone.
-- Category: "Coaching center" (add "Tutoring service", "Educational institution" as secondary).
-- Name, Address and Phone must match the website exactly:
-  Layola Coaching Centre, Markandeya Colony, Beside Andhra Bank, Ramagundam, Telangana 505209, +91 98497 40548.
-- Add the website URL, opening hours, all courses as services, and 10+ real photos.
-- Ask every current and past student or parent for a Google review. Reviews and recency are the biggest ranking lever. Reply to each one.
-- Post an update at least monthly (results, new batches, admissions open).
+## Google Search and Maps
 
-## 3. Citations (what ChatGPT, Perplexity and Google AI quote)
-List the same Name/Address/Phone on: Justdial, Sulekha, IndiaMART, Facebook page, Instagram, YouTube, LinkedIn, Yellow Pages India, Bing Places, Apple Business Connect. Link the website from each.
-Once you have these profile URLs, add them as `sameAs` in the home page JSON-LD.
+- Use [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Flayola-coaching-centre.pages.dev%2F) to check the [sitemap](https://layola-coaching-centre.pages.dev/sitemap.xml), indexed pages and URL inspections. Check the canonical URL and live result before requesting a recrawl of an important changed page. Submission does not guarantee indexing.
+- Use [the existing listing](https://www.google.com/maps/search/?api=1&query=Layola+Coaching+Centre+Markandeya+Colony+Ramagundam+Telangana+505209). Avoid creating a duplicate. Verify the primary category, website, contact number, location, holiday hours and courses in the owner account. Centre hours and individual class schedules are different.
+- Ask students and parents who have used Layola for honest feedback without incentives or rating requirements. Use the official review link or QR code from the profile when available. Reply without sharing student details. Use only photos and results cleared for publication.
+- Compare 28-day periods in Search Console for local queries in both languages, including Godavarikhani and Ramagundam searches and individual courses. Separately track calls, direction requests and website visits in the Business Profile when available.
 
-## 4. Content only you can provide (the site will not invent it)
-- Fees or fee ranges, batch timings, batch sizes, class hours
-- Faculty names and qualifications
-- Recent results with names, ranks and years (parent consent for names and photos)
-- Student and parent testimonials
-Add these to the site and send them to me; each one improves ranking.
+## ChatGPT Search
 
-## 5. Spelling
-People may search "Loyola" as well as "Layola". Consider using both naturally in the About page text ("also searched as Loyola").
+The [public robots file](https://layola-coaching-centre.pages.dev/robots.txt) allows search crawlers. Check Cloudflare security events for actual blocking before changing protections. A request that only copies a crawler name cannot prove the real crawler visited. See [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots).
 
-## What was implemented in the code
-- The homepage includes directions, opening hours, a course finder and nine FAQ answers in both languages.
-- Structured data: EducationalOrganization + LocalBusiness (address, geo, phone, founding year, courses), FAQPage, Course and BreadcrumbList.
-- Canonical, hreflang (en/te/x-default), Open Graph and Twitter tags, favicon set, 1200x630 social image.
-- Real Telugu pages under `/te/` (pre-rendered, with Telugu titles and descriptions) so Telugu searches can index.
-- `sitemap.xml`, `robots.txt` (with sitemap line) and `llms.txt` (a plain-text fact sheet for AI engines).
+Keep course details, phone, location, directions and opening hours visible in the HTML. Update the optional llms.txt summary with factual changes. Keep school claims consistent between languages. Record referrals from ChatGPT where available and check source links for relevant queries. Search placement varies by time and location.

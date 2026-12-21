@@ -993,7 +993,14 @@ h1 + .split {
 .contact h2 {
   margin-bottom: 6px;
 }
+.map-reviews {
+  margin-top: 12px;
+}
+.contact p + p {
+  margin-top: 6px;
+}
 .map {
+  display: block;
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 16px;

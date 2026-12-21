@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 site = Path(sys.argv[1])
 base = "https://layola-coaching-centre.pages.dev/"
@@ -15,6 +16,11 @@ routes = {
     for item in ET.parse(site / "sitemap.xml").findall(".//{*}loc")
 }
 assert len(routes) == 28
+robots = RobotFileParser()
+robots.parse((site / "robots.txt").read_text().splitlines())
+assert robots.site_maps() == [base + "sitemap.xml"]
+assert 'name="robots" content="noindex"' in (site / "404.html").read_text()
+assert "/404" not in routes
 pages = {}
 
 
@@ -57,6 +63,14 @@ for route in sorted(routes):
     path = route.lstrip("/")
     file = site / (path + "index.html" if route.endswith("/") else path + ".html")
     source = file.read_text()
+    assert all(
+        robots.can_fetch(agent, base + path) for agent in ("Googlebot", "OAI-SearchBot")
+    )
+    assert "noindex" not in source.lower()
+    if route == "/":
+        assert re.search(
+            r'<meta name="google-site-verification" content="[^"]+">', source
+        )
     page = pages[route] = Page(source)
     assert page.h1 == 1 and "YOUR-DOMAIN" not in source, route
     assert page.theme_buttons == 1, route
@@ -68,7 +82,18 @@ for route in sorted(routes):
         (1, 3) if route.endswith("/admissions") else (0, 0)
     )
     data = json.loads(re.search(r'ld\+json">(.*?)</script>', source, re.DOTALL)[1])
+    (centre,) = (n for n in data["@graph"] if n.get("@id") == base + "#org")
+    assert centre["telephone"] == "+919849740548"
+    assert "Godavarikhani" in centre["address"]["streetAddress"]
+    assert centre["hasMap"] in page.links and centre["hasMap"] in centre["sameAs"]
+    assert "0x43feb2c8c2bfd828" in centre["hasMap"]
+    assert len(centre["openingHoursSpecification"]["dayOfWeek"]) == 7
+    assert data["@graph"][0]["url"] == base + path
+    assert data["@graph"][0]["inLanguage"] == ("te" if path.startswith("te/") else "en")
     for node in data["@graph"]:
+        if node["@type"] == "Course":
+            assert node["provider"]["@id"] == centre["@id"]
+            page.links.append(node["url"])
         if node["@type"] == "FAQPage":
             for q in node["mainEntity"]:
                 assert q["name"] in source and q["acceptedAnswer"]["text"] in source, (
