@@ -70,6 +70,8 @@ PATHS = {
     "time": "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2",
     "menu": "M3 6h18M3 12h18M3 18h18",
     "close": "M5 5l14 14M5 19 19 5",
+    "moon": "M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z",
+    "sun": "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5",
     "tick": "m4 12 5 5 11-11",
     "wa": "M3 21l1.35-4.6A9.4 9.4 0 1 1 8 20L3 21ZM8 7.5c-2.8 3 5.4 11.4 8.5 8.5l.7-1.5-3-1.5-1 1a9.2 9.2 0 0 1-3.3-3.3l1-1-1.4-3Z",
 }
@@ -158,6 +160,8 @@ def header():
 <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="{t["menu"]}">{icon("menu")}{icon("close")}</button>
 <nav id="site-nav" aria-label="{tr("Main", "ప్రధాన మెనూ")}">{links}</nav>
 <div class="languages" role="group" aria-label="{t["lang_aria"]}">{languages}</div>
+<button type="button" class="theme-toggle" aria-label="{tr("Dark mode", "డార్క్ మోడ్")}" aria-pressed="false"
+ data-dark="{tr("Switch to dark mode", "డార్క్ మోడ్‌కు మార్చండి")}" data-light="{tr("Switch to light mode", "లైట్ మోడ్‌కు మార్చండి")}">{icon("moon")}{icon("sun")}</button>
 {link(enquiry, t["enquire_now"] + icon("open"), "btn head-btn")}</div></header>'''
 
 
@@ -241,7 +245,7 @@ def home():
 <div class="actions">{link("#courses", tr("Explore courses", "కోర్సులు చూడండి") + icon("down"), "btn")}{whatsapp()}</div>
 <div class="location">{link(MAP, icon("pin") + tr("Markandeya Colony", "మార్కండేయ కాలనీ"), "place")}
 <span>{icon("time")}{tr("Daily, 9 AM – 9 PM", "రోజూ ఉదయం 9 – రాత్రి 9")}</span></div></div>
-<img class="study" src="{root}img/study.webp" alt="" width="1200" height="900" fetchpriority="high"></div></section>
+<div class="sketch"><img class="study" src="{root}img/study.webp" alt="" width="1200" height="900" fetchpriority="high"></div></div></section>
 {finder()}
 <section class="section"><div class="wrap split why">
 <div><h2>{t["fac_h"]}</h2>{feature_list()}</div>
@@ -499,6 +503,7 @@ def page_head(old):
 <link rel="icon" href="{root}assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="{root}assets/{preload}.woff2" crossorigin>
+<script src="{root}assets/theme.js"></script>
 <link rel="stylesheet" href="{root}assets/style.css">
 <script type="application/ld+json">{schema}</script></head>'''
     )

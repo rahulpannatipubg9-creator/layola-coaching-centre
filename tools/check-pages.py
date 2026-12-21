@@ -24,7 +24,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.options = set()
         self.links = []
-        self.forms = self.required = self.h1 = 0
+        self.forms = self.required = self.h1 = self.theme_buttons = 0
         self.feed(source)
         self.close()
 
@@ -41,6 +41,11 @@ class Page(HTMLParser):
             self.h1 += 1
         if tag == "form":
             self.forms += 1
+        if tag == "button" and "theme-toggle" in attrs.get("class", "").split():
+            self.theme_buttons += 1
+            assert attrs.get("type") == "button"
+            assert attrs.get("aria-pressed") in ("true", "false")
+            assert all(attrs.get(k) for k in ("aria-label", "data-light", "data-dark"))
         if "required" in attrs:
             self.required += 1
         for key in ["src", "href"]:
@@ -54,6 +59,8 @@ for route in sorted(routes):
     source = file.read_text()
     page = pages[route] = Page(source)
     assert page.h1 == 1 and "YOUR-DOMAIN" not in source, route
+    assert page.theme_buttons == 1, route
+    assert source.index("assets/theme.js") < source.index("assets/style.css"), route
     assert f'rel="canonical" href="{base}{path}"' in source
     assert f'hreflang="te" href="{base}te/{path.removeprefix("te/")}"' in source
     assert f'hreflang="en" href="{base}{path.removeprefix("te/")}"' in source
@@ -89,5 +96,5 @@ for route, page in pages.items():
         else:
             assert (site / url.path.lstrip("/")).is_file(), (route, item)
 print(
-    "Verified navigation, assets, forms, WhatsApp links, FAQ schema and language links across 28 pages."
+    "Verified theme controls, navigation, assets, forms, WhatsApp links, FAQ schema and language links across 28 pages."
 )

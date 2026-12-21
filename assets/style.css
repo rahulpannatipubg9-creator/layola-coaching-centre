@@ -19,12 +19,16 @@
 }
 :root {
   /* Blue ink, sun yellow and sky from the open-book mark. */
-  --ink: #10265e;
+  color-scheme: light;
+  --masthead: #10265e;
   --night: #091b4c;
-  --blue: #1745cd;
+  --royal: #1745cd;
+  --white: #fff;
+  --ink: var(--masthead);
+  --blue: var(--royal);
   --blue-hover: #0f329f;
   --copy: #344768;
-  --paper: #ffffff;
+  --paper: var(--white);
   --line: #cedaf0;
   --wash: #edf4ff;
   --sky: #e1efff;
@@ -34,11 +38,38 @@
   --green: #006649;
   --green-hover: #004c37;
   --mint: #d5f9e9;
+  --mint-hover: #b4f1d9;
+  --pin: #ac214c;
   --error: #ab193d;
+  --error-bg: #fff3f5;
   --focus: #a62768;
   --control: #6a7c9e;
   --title: Bricolage, Telugu, sans-serif;
   --space: clamp(20px, 5vw, 68px);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --masthead: #0a1327;
+  --night: #070e1d;
+  --royal: #1c409c;
+  --ink: #f1f6ff;
+  --copy: #c2d0e7;
+  --paper: #0e192e;
+  --wash: #14223d;
+  --sky: #162a4b;
+  --line: #344868;
+  --blue: #9dbfff;
+  --blue-hover: #c6d9ff;
+  --sunlight: #292531;
+  --green: #74e5b5;
+  --green-hover: #a4f5d2;
+  --mint: #113d37;
+  --mint-hover: #185549;
+  --pin: #ff98ae;
+  --error: #ffabb9;
+  --error-bg: #411f30;
+  --focus: var(--sun);
+  --control: #8499bb;
 }
 * {
   box-sizing: border-box;
@@ -48,6 +79,7 @@ html,
   scroll-behavior: smooth;
 }
 html {
+  background: var(--paper);
   scroll-padding-top: 103px;
   scrollbar-color: var(--control) var(--wash);
   accent-color: var(--blue);
@@ -242,7 +274,7 @@ p {
   border-color: var(--green);
 }
 .btn.wa:hover {
-  background: #b4f1d9;
+  background: var(--mint-hover);
   color: var(--green-hover);
 }
 .ic.wa {
@@ -262,8 +294,8 @@ p {
 
 /* Masthead */
 header {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--masthead);
+  color: var(--white);
   --focus: var(--sun);
   position: sticky;
   top: 0;
@@ -273,7 +305,7 @@ header {
 .bar {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: clamp(12px, 10vw - 100px, 22px);
   min-height: 82px;
 }
 .brand {
@@ -281,7 +313,7 @@ header {
   align-items: center;
   flex: none;
   gap: 9px;
-  color: var(--paper);
+  color: var(--white);
 }
 .brand span {
   font: 800 1.95rem/0.98 var(--title);
@@ -303,7 +335,7 @@ nav {
 }
 nav a {
   font-size: 0.955rem;
-  color: var(--paper);
+  color: var(--white);
   font-weight: 570;
   position: relative;
   padding: 12px 0;
@@ -327,11 +359,36 @@ nav a:last-child,
 .menu-toggle .close {
   display: none;
 }
+.languages,
+.theme-toggle {
+  border: 1px solid #829bd5;
+  border-radius: 9px;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  color: var(--white);
+}
+.theme-toggle .ic {
+  width: 21px;
+  height: 21px;
+}
+:root:not([data-theme]) .theme-toggle {
+  visibility: hidden;
+}
+.theme-toggle .sun,
+[data-theme="dark"] .theme-toggle .moon {
+  display: none;
+}
+[data-theme="dark"] .theme-toggle .sun {
+  display: block;
+  color: var(--sun);
+}
 .languages {
   display: flex;
   align-items: center;
-  border: 1px solid #829bd5;
-  border-radius: 9px;
   padding: 3px;
   gap: 1px;
 }
@@ -344,15 +401,16 @@ nav a:last-child,
   height: 32px;
   font-size: 0.85rem;
   font-weight: 670;
-  color: var(--paper);
+  color: var(--white);
   border-radius: 6px;
 }
-.languages a:hover {
-  background: var(--blue);
+.languages a:hover,
+.theme-toggle:hover {
+  background: var(--royal);
 }
 .languages a[aria-current] {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--white);
+  color: var(--masthead);
 }
 .head-btn,
 .band .btn {
@@ -444,7 +502,7 @@ nav a:last-child,
   color: var(--blue);
 }
 .ic.pin {
-  color: #ac214c;
+  color: var(--pin);
 }
 .place {
   padding-right: 16px;
@@ -454,6 +512,28 @@ nav a:last-child,
 .study {
   width: 100%;
   mix-blend-mode: multiply;
+}
+/* Keep the original blue pencil lines readable on a sheet of tinted paper. */
+[data-theme="dark"] .sketch {
+  position: relative;
+  isolation: isolate;
+  background: #c5d7ed;
+  border-radius: 6px;
+  transform: rotate(1.5deg) scale(0.95);
+  box-shadow: 0 10px 32px #030b1a42;
+}
+[data-theme="dark"] .study {
+  transform: scale(0.95);
+}
+[data-theme="dark"] .sketch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 37%;
+  width: 26%;
+  height: 7%;
+  background: #ffce55e6;
+  transform: translateY(-50%) rotate(-4deg);
 }
 
 /* Carry each subject's ink and paper from the finder to its destination. */
@@ -484,6 +564,34 @@ nav a:last-child,
 [data-subject="spoken"] {
   --subject-ink: #006155;
   --subject-paper: #c7f5e6;
+}
+[data-theme="dark"] [data-subject="neet"] {
+  --subject-ink: #ffadbf;
+  --subject-paper: #452236;
+}
+[data-theme="dark"] [data-subject="jee"] {
+  --subject-ink: #d3baff;
+  --subject-paper: #322653;
+}
+[data-theme="dark"] [data-subject="eap"] {
+  --subject-ink: #ffda78;
+  --subject-paper: #40321b;
+}
+[data-theme="dark"] [data-subject="ssc"] {
+  --subject-ink: #94d7ff;
+  --subject-paper: #103655;
+}
+[data-theme="dark"] [data-subject="inter"] {
+  --subject-ink: #ffbc92;
+  --subject-paper: #452b25;
+}
+[data-theme="dark"] [data-subject="spoken"] {
+  --subject-ink: #86eed2;
+  --subject-paper: #103c39;
+}
+[data-theme="dark"] .subject {
+  --art-fill: color-mix(in srgb, var(--subject-ink) 22%, var(--subject-paper));
+  --art-paper: var(--subject-paper);
 }
 .finder {
   padding: 38px 0 46px;
@@ -713,19 +821,19 @@ details p {
 }
 .band {
   --focus: var(--sun);
-  background: var(--blue);
-  color: var(--wash);
+  background: var(--royal);
+  color: #edf4ff;
   padding-block: 44px;
 }
 .band h2 {
-  color: var(--paper);
+  color: var(--white);
 }
 .band p {
   margin-top: 6px;
 }
 footer {
   background: var(--night);
-  color: var(--sky);
+  color: #e1efff;
   --focus: var(--sun);
   font-size: 0.96rem;
 }
@@ -736,7 +844,7 @@ footer {
   gap: 34px;
 }
 .foot a {
-  color: var(--paper);
+  color: var(--white);
 }
 .foot .phone,
 .foot a:not(.brand):hover {
@@ -967,7 +1075,7 @@ form[novalidate] details[open] {
 }
 form [aria-invalid="true"],
 form [aria-invalid="true"]:focus {
-  background: #fff3f5;
+  background: var(--error-bg);
   border-color: var(--error);
 }
 .error {
@@ -1003,7 +1111,7 @@ dialog {
   border-radius: 14px;
   padding: 0;
   background: var(--night);
-  color: var(--paper);
+  color: var(--white);
   max-width: 94vw;
   max-height: 94dvh;
 }
@@ -1020,9 +1128,9 @@ dialog button {
   place-items: center;
   width: 44px;
   height: 44px;
-  color: var(--ink);
+  color: var(--night);
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--white);
 }
 dialog button:hover {
   background: var(--sun);
@@ -1075,7 +1183,7 @@ html[lang="te"] nav a {
     width: 44px;
     height: 44px;
     place-items: center;
-    color: var(--paper);
+    color: var(--white);
     border-radius: 9px;
   }
   .menu-toggle .ic {
@@ -1091,7 +1199,7 @@ html[lang="te"] nav a {
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--ink);
+    background: var(--masthead);
     border-top: 1px solid #ffffff40;
     padding: 8px var(--space) 16px;
     box-shadow: 0 18px 24px #1225540f;
@@ -1237,7 +1345,7 @@ html[lang="te"] nav a {
     justify-content: center;
     margin-top: 20px;
   }
-  .study {
+  .sketch {
     width: min(94%, 390px);
     justify-self: center;
   }
@@ -1407,7 +1515,7 @@ html[lang="te"] nav a {
   .quick .btn {
     font-size: 0.92rem;
   }
-  .hero .study {
+  .hero .sketch {
     max-width: 320px;
   }
   .why .photos {
@@ -1470,7 +1578,17 @@ html[lang="te"] nav a {
     --space: 13px;
   }
   .bar {
+    gap: 2px;
+  }
+  .bar .brand {
     gap: 4px;
+  }
+  .theme-toggle {
+    flex-basis: 36px;
+    border-color: transparent;
+  }
+  .menu-toggle {
+    width: 40px;
   }
   .brand img {
     width: 34px;
