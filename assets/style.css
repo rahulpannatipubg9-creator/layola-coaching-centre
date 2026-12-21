@@ -1625,6 +1625,11 @@ html[lang="te"] nav a {
     font-size: 0.78rem;
   }
 }
+@media (max-width: 319px) {
+  .bar .brand img {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html,
   .scroll-area {
